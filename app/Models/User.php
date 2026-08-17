@@ -14,7 +14,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * Atributos que se pueden asignar de forma masiva (mass assignment).
      *
      * @var list<string>
      */
@@ -22,10 +22,12 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',   // Teléfono de contacto, opcional, se completa desde el perfil
+        'address', // Dirección de envío, opcional, se completa desde el perfil
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
+     * Atributos que se ocultan al serializar el modelo.
      *
      * @var list<string>
      */
@@ -35,7 +37,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * Atributos que deben convertirse a un tipo específico (casting).
      *
      * @return array<string, string>
      */
@@ -45,5 +47,13 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Relación: un usuario puede tener muchos pedidos.
+     */
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
     }
 }
