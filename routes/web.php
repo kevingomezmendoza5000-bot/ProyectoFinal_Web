@@ -1,12 +1,38 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
 
 // Página de bienvenida (landing pública, sin login)
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Catálogo público de productos
+Route::get('/productos', [ProductController::class, 'index'])
+    ->name('products.index');
+
+// Detalle de un producto
+Route::get('/productos/{product}', [ProductController::class, 'show'])
+    ->name('products.show');
+
+// Carrito de compras
+Route::get('/carrito', [CartController::class, 'index'])
+    ->name('cart.index');
+
+Route::post('/carrito/agregar/{product}', [CartController::class, 'add'])
+    ->name('cart.add');
+
+Route::patch('/carrito/actualizar/{product}', [CartController::class, 'update'])
+    ->name('cart.update');
+
+Route::delete('/carrito/eliminar/{product}', [CartController::class, 'remove'])
+    ->name('cart.remove');
+
+Route::delete('/carrito/vaciar', [CartController::class, 'clear'])
+    ->name('cart.clear');
 
 // Panel principal después de loguearse. Requiere estar autenticado ('auth')
 // y con el email verificado ('verified').
