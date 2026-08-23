@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use Illuminate\Support\Facades\Route;
 
 // Página de bienvenida (landing pública, sin login)
@@ -40,7 +41,7 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Grupo de rutas del perfil de usuario: todas requieren sesión iniciada ('auth').
+// Grupo de rutas protegidas: requieren sesión iniciada ('auth').
 Route::middleware('auth')->group(function () {
 
     // Muestra el formulario para ver/editar los datos personales del usuario.
@@ -54,6 +55,11 @@ Route::middleware('auth')->group(function () {
 
     // Muestra el historial de pedidos del usuario logueado.
     Route::get('/profile/pedidos', [ProfileController::class, 'orders'])->name('profile.orders');
+
+    // Pasarela de Pago & Proceso de Compra (Checkout)
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout/confirmacion/{order}', [CheckoutController::class, 'show'])->name('checkout.show');
 });
 
 // Rutas de autenticación generadas por Breeze: registro, login, logout,

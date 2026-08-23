@@ -191,29 +191,41 @@
                     </div>
 
 
-                    <div class="mt-6 flex flex-wrap gap-3">
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+
+                        <div class="flex flex-wrap gap-3">
+                            <a
+                                href="{{ route('products.index') }}"
+                                class="px-5 py-2.5 bg-gray-900 text-white rounded-md hover:bg-gray-700 font-medium text-sm transition"
+                            >
+                                Seguir comprando
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ route('cart.clear') }}"
+                            >
+                                @csrf
+                                @method('DELETE')
+
+                                <button
+                                    type="submit"
+                                    class="px-5 py-2.5 border border-red-600 text-red-600 rounded-md hover:bg-red-50 font-medium text-sm transition"
+                                >
+                                    Vaciar carrito
+                                </button>
+                            </form>
+                        </div>
 
                         <a
-                            href="{{ route('products.index') }}"
-                            class="px-5 py-2 bg-gray-900 text-white rounded-md hover:bg-gray-700"
+                            href="{{ route('checkout.index') }}"
+                            class="px-6 py-3 bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-bold rounded-lg shadow-md transition flex items-center gap-2 text-base"
                         >
-                            Seguir comprando
+                            <svg class="w-5 h-5 fill-current text-blue-900" viewBox="0 0 24 24">
+                                <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.774.774 0 0 1 .764-.645h6.634c3.08 0 5.48 1.056 5.48 4.227 0 2.92-1.928 5.672-4.943 5.672H9.08l-.995 6.368c-.067.432-.437.745-.873.745z"/>
+                            </svg>
+                            Proceder al Pago (PayPal)
                         </a>
-
-                        <form
-                            method="POST"
-                            action="{{ route('cart.clear') }}"
-                        >
-                            @csrf
-                            @method('DELETE')
-
-                            <button
-                                type="submit"
-                                class="px-5 py-2 border border-red-600 text-red-600 rounded-md hover:bg-red-50"
-                            >
-                                Vaciar carrito
-                            </button>
-                        </form>
 
                     </div>
 
