@@ -2,6 +2,7 @@
 
     <!-- Menú principal -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
         <div class="flex justify-between h-16">
 
             <div class="flex">
@@ -10,36 +11,58 @@
                 <div class="shrink-0 flex items-center">
                     <a href="{{ url('/') }}"
                        class="font-display text-xl font-extrabold tracking-wide text-brand-text">
+
                         {{ strtoupper(substr(config('app.name', 'Laravel'), 0, 2)) }}
+
                         <span class="text-brand-red">
                             {{ strtoupper(substr(config('app.name', 'Laravel'), 2)) }}
                         </span>
+
                     </a>
                 </div>
 
                 <!-- Enlaces de navegación -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
 
+                    <!-- Catálogo -->
                     <x-nav-link
                         :href="route('products.index')"
                         :active="request()->routeIs('products.*')">
+
                         Catálogo
+
                     </x-nav-link>
 
                     @auth
+
+                        <!-- Dashboard -->
                         <x-nav-link
                             :href="route('dashboard')"
                             :active="request()->routeIs('dashboard')">
+
                             {{ __('Dashboard') }}
+
                         </x-nav-link>
+
+                        <!-- Reportes -->
+                        <x-nav-link
+                            :href="route('reports.index')"
+                            :active="request()->routeIs('reports.*')">
+
+                            Reportes
+
+                        </x-nav-link>
+
                     @endauth
 
                 </div>
 
             </div>
 
+
             <!-- Usuario autenticado -->
             @auth
+
                 <div class="hidden sm:flex sm:items-center sm:ms-6">
 
                     <x-dropdown align="right" width="48">
@@ -53,9 +76,12 @@
                                        hover:text-brand-text focus:outline-none
                                        transition ease-in-out duration-150">
 
-                                <div>{{ Auth::user()->name }}</div>
+                                <div>
+                                    {{ Auth::user()->name }}
+                                </div>
 
                                 <div class="ms-1">
+
                                     <svg
                                         class="fill-current h-4 w-4"
                                         xmlns="http://www.w3.org/2000/svg"
@@ -68,12 +94,15 @@
                                                010-1.414z"
                                             clip-rule="evenodd"
                                         />
+
                                     </svg>
+
                                 </div>
 
                             </button>
 
                         </x-slot>
+
 
                         <x-slot name="content">
 
@@ -83,6 +112,7 @@
 
                             <!-- Cerrar sesión -->
                             <form method="POST" action="{{ route('logout') }}">
+
                                 @csrf
 
                                 <x-dropdown-link
@@ -93,6 +123,7 @@
                                     {{ __('Log Out') }}
 
                                 </x-dropdown-link>
+
                             </form>
 
                         </x-slot>
@@ -100,26 +131,35 @@
                     </x-dropdown>
 
                 </div>
+
             @endauth
+
 
             <!-- Usuario no autenticado -->
             @guest
+
                 <div class="hidden sm:flex sm:items-center sm:ms-6 gap-4">
 
                     <a
                         href="{{ route('login') }}"
                         class="text-sm text-brand-textMuted hover:text-brand-text">
+
                         Iniciar sesión
+
                     </a>
 
                     <a
                         href="{{ route('register') }}"
                         class="text-sm text-brand-red hover:opacity-80">
+
                         Registrarse
+
                     </a>
 
                 </div>
+
             @endguest
+
 
             <!-- Botón hamburguesa móvil -->
             <div class="-me-2 flex items-center sm:hidden">
@@ -163,7 +203,9 @@
             </div>
 
         </div>
+
     </div>
+
 
     <!-- Menú responsive -->
     <div
@@ -172,6 +214,7 @@
 
         <div class="pt-2 pb-3 space-y-1">
 
+            <!-- Catálogo -->
             <x-responsive-nav-link
                 :href="route('products.index')"
                 :active="request()->routeIs('products.*')">
@@ -180,7 +223,10 @@
 
             </x-responsive-nav-link>
 
+
             @auth
+
+                <!-- Dashboard -->
                 <x-responsive-nav-link
                     :href="route('dashboard')"
                     :active="request()->routeIs('dashboard')">
@@ -188,12 +234,25 @@
                     {{ __('Dashboard') }}
 
                 </x-responsive-nav-link>
+
+
+                <!-- Reportes -->
+                <x-responsive-nav-link
+                    :href="route('reports.index')"
+                    :active="request()->routeIs('reports.*')">
+
+                    Reportes
+
+                </x-responsive-nav-link>
+
             @endauth
 
         </div>
 
+
         <!-- Opciones móvil para usuario autenticado -->
         @auth
+
             <div class="pt-4 pb-1 border-t border-brand-border">
 
                 <div class="px-4">
@@ -208,14 +267,19 @@
 
                 </div>
 
+
                 <div class="mt-3 space-y-1">
 
                     <x-responsive-nav-link :href="route('profile.edit')">
+
                         {{ __('Profile') }}
+
                     </x-responsive-nav-link>
+
 
                     <!-- Cerrar sesión -->
                     <form method="POST" action="{{ route('logout') }}">
+
                         @csrf
 
                         <x-responsive-nav-link
@@ -226,26 +290,35 @@
                             {{ __('Log Out') }}
 
                         </x-responsive-nav-link>
+
                     </form>
 
                 </div>
 
             </div>
+
         @endauth
+
 
         <!-- Opciones móvil para visitante -->
         @guest
+
             <div class="pt-4 pb-3 border-t border-brand-border space-y-1">
 
                 <x-responsive-nav-link :href="route('login')">
+
                     Iniciar sesión
+
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link :href="route('register')">
+
                     Registrarse
+
                 </x-responsive-nav-link>
 
             </div>
+
         @endguest
 
     </div>

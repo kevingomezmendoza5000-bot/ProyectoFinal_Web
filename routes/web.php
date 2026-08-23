@@ -5,6 +5,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ReportController;
 
 // Página de bienvenida (landing pública, sin login)
 Route::get('/', function () {
@@ -60,6 +61,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/checkout/confirmacion/{order}', [CheckoutController::class, 'show'])->name('checkout.show');
+
+    //Reportes
+    Route::get('/reportes', [ReportController::class, 'index'])
+    ->name('reports.index');
+    Route::get('/reportes/ventas-mensuales', [ReportController::class, 'monthly'])
+    ->name('reports.monthly');
+    Route::get('/reportes/ventas-cliente', [ReportController::class, 'customer'])
+    ->name('reports.customer');
 });
 
 // Rutas de autenticación generadas por Breeze: registro, login, logout,
