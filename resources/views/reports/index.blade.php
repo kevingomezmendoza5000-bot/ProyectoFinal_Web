@@ -110,50 +110,21 @@
                 </div>
 
 
-                {{-- REPORTE POR CLIENTE --}}
+                {{-- MI HISTORIAL DE COMPRAS --}}
                 <div class="bg-white rounded-xl shadow-lg p-8">
 
                     <h3 class="text-2xl font-bold text-gray-900 mb-2">
-                        Ventas por cliente
+                        Mi historial de compras
                     </h3>
 
                     <p class="text-gray-600 mb-6">
-                        Selecciona un cliente para generar el historial de sus compras en PDF.
+                        Genera en PDF el historial completo de tus propias compras.
+                        Por seguridad, este reporte solo puede generarse para tu
+                        propia cuenta.
                     </p>
-
 
                     <form method="GET"
                           action="{{ route('reports.customer') }}">
-
-                        <div class="mb-6">
-
-                            <label for="user_id"
-                                   class="block mb-2 font-semibold text-gray-700">
-                                Cliente
-                            </label>
-
-                            <select
-                                id="user_id"
-                                name="user_id"
-                                required
-                                class="w-full rounded-lg border-gray-300 shadow-sm">
-
-                                <option value="">
-                                    Seleccione un cliente
-                                </option>
-
-                                @foreach ($users as $user)
-
-                                    <option value="{{ $user->id }}">
-                                        {{ $user->name }} - {{ $user->email }}
-                                    </option>
-
-                                @endforeach
-
-                            </select>
-
-                        </div>
-
 
                         <button
                             type="submit"
@@ -161,7 +132,7 @@
                                    font-semibold rounded-lg hover:opacity-90
                                    transition">
 
-                            Generar PDF por cliente
+                            Generar mi PDF de compras
 
                         </button>
 
@@ -174,4 +145,4 @@
         </div>
     </div>
 
-</x-app-layout>
+</x-app-layout> 

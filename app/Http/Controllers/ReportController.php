@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
@@ -12,9 +11,7 @@ class ReportController extends Controller
     // Pantalla principal de reportes
     public function index()
     {
-        $users = User::orderBy('name')->get();
-
-        return view('reports.index', compact('users'));
+        return view('reports.index');
     }
 
     // Reporte de ventas por mes
@@ -56,15 +53,9 @@ class ReportController extends Controller
             '.pdf'
         );
     }
-
-    // Reporte de ventas por cliente
     public function customer(Request $request)
     {
-        $request->validate([
-            'user_id' => ['required', 'exists:users,id'],
-        ]);
-
-        $user = User::findOrFail($request->user_id);
+        $user = $request->user();
 
         $orders = Order::with('items')
             ->where('user_id', $user->id)
